@@ -162,7 +162,8 @@ methods
         imgPara.b0         = bfile.metadata.MagneticFieldStrength;
         imgPara.autosave   = false;
         imgPara.output_dir = char(obj.logger.logdir);
-        if isempty(DWItheta) || isempty(DWIicvf) || isempty(DWIff)
+        bfile.metadata.DiffusionInformed = isscalar(DWItheta) && isscalar(DWIicvf) && isscalar(DWIff);
+        if ~bfile.metadata.DiffusionInformed
             obj.logger.info('--> Estimating the MWI-MCR model (without diffusion priors)')
             algoPara.DIMWI.isVic    = false;
             algoPara.DIMWI.isR2sEW  = false;

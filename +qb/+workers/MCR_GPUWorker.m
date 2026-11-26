@@ -160,7 +160,8 @@ methods
 
         % Add the diffusion priors for the DI-MWI model if available. NB: unlike MCRWorker (mwi toolbox), where algoPara.DIMWI.* = true means
         % "use the DWI prior", gacelle uses the opposite polarity: fitting.DIMWI.isFit* = true means the parameter is fitted (prior NOT used)
-        if isempty(DWItheta) || isempty(DWIicvf) || isempty(DWIff)
+        bfile.metadata.DiffusionInformed = isscalar(DWItheta) && isscalar(DWIicvf) && isscalar(DWIff);
+        if ~bfile.metadata.DiffusionInformed
             obj.logger.info('%s: estimating the MCR model without diffusion priors', obj.name)
             fitting.DIMWI.isFitIWF    = true;      % Fit the parameters instead of using the DWI-derived maps (extraData) as priors
             fitting.DIMWI.isFitFreqMW = true;

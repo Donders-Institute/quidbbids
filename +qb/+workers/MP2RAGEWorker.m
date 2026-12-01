@@ -146,12 +146,12 @@ methods
             write_vol(Vt, R1map, bfile);
 
             % Save the M0-map
-            bfile           = obj.bfile_set(bfile, obj.bidsfilter.M0map);
+            bfile       = obj.bfile_set(bfile, obj.bidsfilter.M0map);
             [Vt, M0map] = qb.utils.reorient2std(UNIhdr, M0map);
             write_vol(Vt, M0map, bfile);
 
             % Save the corrected UNIT1
-            bfile             = obj.bfile_set(bfile, obj.bidsfilter.MP2RAGE_T1w);
+            bfile         = obj.bfile_set(bfile, obj.bidsfilter.MP2RAGE_T1w);
             [Vt, UNIcorr] = qb.utils.reorient2std(UNIhdr, UNIcorr);
             write_vol(Vt, UNIcorr, bfile);
 

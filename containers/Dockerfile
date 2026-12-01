@@ -62,7 +62,7 @@ RUN mv /opt/sepia-external $DEPS/sepia/external \
                  $DEPS/sepia/SpecifyToolboxesDirectory.m
 
 # ---- 3. CompileMRI's prebuilt mritools bundle (ROMEO, CLEAR-SWI, ...); MRITOOLS_HOME points here ----
-ARG COMPILEMRI_VERSION=4.9.1
+ARG COMPILEMRI_VERSION=4.9.2
 RUN wget -q "https://github.com/korbinian90/CompileMRI.jl/releases/download/v${COMPILEMRI_VERSION}/"\
 "mritools_linux_x64_${COMPILEMRI_VERSION}.tar.gz" -O /tmp/mritools.tar.gz \
     && mkdir -p $DEPS/sepia/external/MRITOOLS \

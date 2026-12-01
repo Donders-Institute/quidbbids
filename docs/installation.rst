@@ -25,6 +25,14 @@ to specific releases (``main`` branch) or the latest development code (``dev`` b
 
 This creates a ``QuIDBBIDS`` folder containing both the package and its submodule dependencies.
 
+.. note::
+
+   Each submodule is a separate third-party project that comes with its own license — all of them
+   open-source (MIT or GPL) and compatible with the GPL-3.0-or-later license of QuIDBBIDS itself —
+   or, in a few cases, without an explicit license (see the ``LICENSE`` or ``COPYING`` file in each
+   ``dependencies/<name>`` folder or the container
+   `license manifest <https://github.com/Donders-Institute/quidbbids/blob/main/containers/LICENSE_MANIFEST.rst>`__)
+
 **MATLAB Path Setup**
 
 Add the ``QuIDBBIDS`` folder (without subfolders) to your MATLAB path.
@@ -42,6 +50,7 @@ Download the latest release from the `releases page <https://github.com/Donders-
 and extract the ZIP file. Add the extracted ``QuIDBBIDS`` folder to your MATLAB path as above.
 
 .. note::
+
    ZIP downloads do not include submodule dependencies, which will need to be installed manually.
 
 Configuration
@@ -57,9 +66,14 @@ Dependencies
 
 QuIDBBIDS automatically detects and uses system-wide installations of its dependencies. If not found,
 it will use versions from the ``dependencies`` folder (populated only when using ``--recurse-submodules``).
-
 See the `.gitmodules <https://github.com/Donders-Institute/QuIDBBIDS/blob/main/.gitmodules>`__ file for
 manual installation instructions for each dependency.
+
+.. tip::
+   
+   A Linux recipe for installing the dependencies can be found in the
+   `apptainer <https://github.com/Donders-Institute/quidbbids/blob/main/containers/apptainer.def>`__ and
+   `Docker <https://github.com/Donders-Institute/quidbbids/blob/main/containers/Dockerfile>`__ definition files.
 
 Required Manual Installations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -85,33 +85,41 @@ the ``bidsfilter``, and the ``get_work_done()`` method where the actual work hap
    classdef (Sealed) MyWorker < qb.workers.Worker
 
        properties (Constant)
-           description = "Short description of what this worker does (ReStructuredText)";
+           description = "Short description of what this example worker does (ReStructuredText)";
            needs       = ["raw_MEGRE", "fieldmap", "brainmask"];   % Workitems this worker needs (regexp allowed)
            usesGPU     = false;
        end
 
        methods (Access = protected)
            function initialize(obj)
-               % Define one bidsfilter per workitem this worker produces (see below)
-               obj.bidsfilter.raw_MEGRE     = struct(modality='anat', suffix='MEGRE');
+               % Define one bidsfilter per workitem this worker produces or, optionally, uses to query raw data
+               obj.bidsfilter.raw_MEGRE     = struct(modality='anat', suffix='MEGRE');    % Prefix with "raw_"
                obj.bidsfilter.MyDeliverable = struct(modality='anat', suffix='mymap', desc='mymethod');
            end
        end
-       
+
        methods
            function get_work_done(obj, workitem)
+               % Do the actual work for WORKITEM (for one subject/session: use query_ses and/or ask_team)
+               
+               % Get needed raw data from the BIDS folder (typically only prepWorkers need to do this)
+               raw = obj.query_ses(obj.BIDS, 'data', obj.bidsfilter.raw_MEGRE);  % Query the data directly
 
-               % Do the actual work for WORKITEM, e.g.:
-               raw  = obj.query_ses(obj.BIDS, 'data', obj.bidsfilter.raw_MEGRE);  % query raw data for this sub/ses
-               fmap = obj.ask_team("fieldmap");                                   % get input workitems from a team member
-               mask = obj.ask_team("brainmask", numel(fmap));                     % get input workitems from a team member
-               img  = run_my_method(raw, fmap, mask);                             % run your method -> image data
+               % Get needed workitems from a team member (optionally verify the expected number of items)
+               fmap = obj.ask_team("fieldmap");
+               mask = obj.ask_team("brainmask", numel(fmap));                 % Expect one mask per fmap
 
-               % Save the output image and its JSON sidecar (metadata) to disk
-               bfile = obj.bfile_set(raw{1}, obj.bidsfilter.MyDeliverable);       % output bids.File in the workdir
-               V     = spm_vol(raw{1});                                           % SPM header of an input file
-               obj.logger.info('Saving: %s', bfile.filename)
-               qb.utils.write_vol(V, img, bfile);                                 % write .nii.gz + JSON sidecar
+               % Get user settings for this worker (a struct with the settings from config_default.json)
+               conf = obj.config.MyWorker;
+
+               % Run your method -> output image (workitem/deliverable)
+               img = run_my_method(raw, fmap, mask, conf.param1, conf.param2);
+
+               % Save BIDS compliant output image + JSON sidecar (metadata) using utility functions
+               bfile = obj.bfile_set(raw{1}, obj.bidsfilter.MyDeliverable);   % Get a bids.File (with metadata)
+               V     = spm_vol(raw{1});                                       % Get a image header (voxelsize, etc.)
+               obj.logger.info('Saving: %s', bfile.filename)                  % Log the output filename
+               qb.utils.write_vol(V, img, bfile);                             % Write .nii.gz + JSON sidecar
            end
        end
    end

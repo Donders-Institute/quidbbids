@@ -39,5 +39,5 @@ QuIDBBIDS is a work-in-progress (WIP) that is being developed at the `Donders In
 .. |RTD| image:: https://readthedocs.org/projects/quidbbids/badge/?version=latest
    :target: https://quidbbids.readthedocs.io/en/latest/?badge=latest
    :alt: Documentation status
-.. |Zenodo| image:: https://zenodo.org/badge/980550106.svg
+.. |Zenodo| image:: https://zenodo.org/badge/doi/10.5281/zenodo.18245651.svg
    :target: https://doi.org/10.5281/zenodo.18245651

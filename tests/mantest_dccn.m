@@ -40,9 +40,10 @@ if ismember("ABRIM_MEGRE", datasets)
     if isunix
         fprintf('Generating QC reports for the ABRIM_MEGRE dataset -> %s', quidb.outputdir)
         system(sprintf(['(module load bidscoin; cd %s;' ...
+            'slicereport %s anat/*T1w*       -r report_T1w;' ...
             'slicereport %s anat/*R2starmap* -r report_R2starmap --options i 5 50;' ...
             'slicereport %s anat/*Chimap*    -r report_Chimap    --options i -0.15 0.3) < /dev/null > /dev/null 2>&1'], ...
-            fileparts(quidb.outputdir), repmat(quidb.outputdir,1,2)));
+            fileparts(quidb.outputdir), repmat(quidb.outputdir,1,3)));
         fprintf(' Done\n')
     end
 end
@@ -120,6 +121,12 @@ if ismember("Hamburg_MPM", datasets)
     quidb.deliverables = ["R1map_SCR", "R2starmap_SCR", "Chimap", "MWFmap"];
     quidb.get_manager()
     quidb.manager.start_workflow()
+
+    % Expected warnings (due to missing data):
+    % ⛔ QuIDBBIDS warnings found for sub-phy001_ses-001:
+    % | [26-Nov-2026 13:31:30] One or more of the QSIPrep/QSIRecon directories are missing. Cannot generate DWI workitems for DI-MWI analysis.
+    % | [26-Nov-2026 13:31:31] One or more of the QSIPrep/QSIRecon directories are missing. Cannot generate DWI workitems for DI-MWI analysis.
+    % etc.
 
     % Make QC reports
     if isunix

@@ -17,6 +17,12 @@ classdef TestBoutiquesDescriptor < BaseTest
             end
             testCase.verifyEqual(string(desc.schema_version), "0.5", 'schema-version must be "0.5"');
 
+            % Both container flavors are referenced (docker in container-image, apptainer in custom)
+            testCase.verifyTrue(isfield(desc, 'container_image') && string(desc.container_image.type) == "docker", ...
+                'container-image must reference the docker image');
+            testCase.verifyTrue(isfield(desc.custom, 'apptainer_image') && contains(string(desc.custom.apptainer_image), "oras://"), ...
+                'custom.apptainer-image must reference the apptainer/sif image (oras://ghcr.io/...)');
+
             % tool-version stays in sync with the toolbox version
             testCase.verifyEqual(string(desc.tool_version), string(qb.version()), ...
                 'descriptor tool-version must match qb.version() (project.json)');

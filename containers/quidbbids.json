@@ -116,7 +116,8 @@
     }
   ],
   "custom": {
-    "note": "Plain Boutiques descriptor of the QuIDBBIDS container CLI (not a BIDS Application execution-spec descriptor)."
+    "note": "Plain Boutiques descriptor of the QuIDBBIDS container CLI (not a BIDS Application execution-spec descriptor).",
+    "apptainer-image": "oras://ghcr.io/donders-institute/quidbbids:latest"
   },
   "container-image": {
     "type": "docker",

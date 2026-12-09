@@ -1,0 +1,130 @@
+{
+  "name": "QuIDBBIDS",
+  "tool-version": "0.9.0-dev",
+  "schema-version": "0.5",
+  "description": "Quantitative Imaging Derived Biomarkers in BIDS: preprocessing and extraction of quantitative MRI biomarkers (myelin water fraction, susceptibility, R1/R2*, ...) from a BIDS dataset. Boutiques descriptor of the QuIDBBIDS container CLI (positional BIDS dir + flags; no arguments starts the GUI).",
+  "descriptor-url": "https://github.com/Donders-Institute/quidbbids/blob/main/containers/quidbbids.json",
+  "command-line": "quidbbids [bidsdir] [--outputdir] [--workdir] [--configfile] [--deliverables] [--subjects] [--sessions] [--prefer] [--force] [--set] [--help]",
+  "inputs": [
+    {
+      "id": "bidsdir",
+      "name": "BIDS dataset directory",
+      "description": "Positional argument: root of the raw BIDS dataset. Omit to start the GUI (Workflow Control Panel).",
+      "type": "File",
+      "optional": true,
+      "value-key": "[bidsdir]"
+    },
+    {
+      "id": "outputdir",
+      "name": "Output directory",
+      "description": "QuIDBBIDS derivatives output dir (default: BIDSDIR/derivatives/QuIDBBIDS).",
+      "type": "File",
+      "optional": true,
+      "value-key": "[--outputdir]",
+      "command-line-flag": "--outputdir"
+    },
+    {
+      "id": "workdir",
+      "name": "Working directory",
+      "description": "Working directory for intermediate workitems (default: BIDSDIR/derivatives/QuIDBBIDS_work).",
+      "type": "File",
+      "optional": true,
+      "value-key": "[--workdir]",
+      "command-line-flag": "--workdir"
+    },
+    {
+      "id": "configfile",
+      "name": "Config file",
+      "description": "QuIDBBIDS config file, e.g. BIDSDIR/code/quidbbids_config.json.",
+      "type": "File",
+      "optional": true,
+      "value-key": "[--configfile]",
+      "command-line-flag": "--configfile"
+    },
+    {
+      "id": "deliverables",
+      "name": "Deliverables",
+      "description": "Comma-separated deliverables to compute (e.g. MWFmap,Chimap). Default: all.",
+      "type": "String",
+      "optional": true,
+      "value-key": "[--deliverables]",
+      "command-line-flag": "--deliverables"
+    },
+    {
+      "id": "subjects",
+      "name": "Subjects",
+      "description": "Comma-separated subjects to process, e.g. sub-01,sub-02 (default: all).",
+      "type": "String",
+      "optional": true,
+      "value-key": "[--subjects]",
+      "command-line-flag": "--subjects"
+    },
+    {
+      "id": "sessions",
+      "name": "Sessions",
+      "description": "Comma-separated sessions to process, combined with --subjects (default: all).",
+      "type": "String",
+      "optional": true,
+      "value-key": "[--sessions]",
+      "command-line-flag": "--sessions"
+    },
+    {
+      "id": "prefer",
+      "name": "Preferred workers",
+      "description": "Comma-separated workers to prefer for making workitems.",
+      "type": "String",
+      "optional": true,
+      "value-key": "[--prefer]",
+      "command-line-flag": "--prefer"
+    },
+    {
+      "id": "force",
+      "name": "Forced workers",
+      "description": "Comma-separated workers to force re-run.",
+      "type": "String",
+      "optional": true,
+      "value-key": "[--force]",
+      "command-line-flag": "--force"
+    },
+    {
+      "id": "set",
+      "name": "Config overrides",
+      "description": "Repeatable KEY=VALUE overrides for config.<KEY>.value, e.g. --set MEGREprepWorker.brainmask.method=hd-bet.",
+      "type": "String",
+      "list": true,
+      "optional": true,
+      "value-key": "[--set]",
+      "command-line-flag": "--set"
+    },
+    {
+      "id": "help",
+      "name": "Help",
+      "description": "Show the full help text.",
+      "type": "Flag",
+      "optional": true,
+      "value-key": "[--help]",
+      "command-line-flag": "--help"
+    }
+  ],
+  "output-files": [
+    {
+      "id": "derivatives",
+      "name": "QuIDBBIDS derivatives",
+      "description": "BIDS derivatives with the quantitative biomarker maps and a dataset_description.json with a GeneratedBy entry, under the output directory.",
+      "optional": true,
+      "path-template": "derivatives/QuIDBBIDS/**"
+    }
+  ],
+  "custom": {
+    "note": "Plain Boutiques descriptor of the QuIDBBIDS container CLI (not a BIDS Application execution-spec descriptor)."
+  },
+  "container-image": {
+    "type": "docker",
+    "image": "quidbbids:latest"
+  },
+  "suggested-resources": {
+    "cpu-cores": 4,
+    "ram": 16000,
+    "walltime-estimate": 36000
+  }
+}

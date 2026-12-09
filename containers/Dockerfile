@@ -16,6 +16,8 @@
 #   2b. compiled app, CLI (license-free):
 #       docker run --rm -v /data/bids:/data/bids quidbbids:v1.0.0 /data/bids \
 #           --deliverables MWFmap,Chimap --configfile /data/bids/code/quidbbids_config.json
+#   3. license information (prints containers/LICENSE_MANIFEST.rst:
+#       docker run --rm --entrypoint licenses quidbbids:v1.0.0
 #
 # Build (compiling with mcc needs a MATLAB license at build time):
 # NB: Packages in containers/sepia/external are included as SEPIA dependencies (e.g.: 'SEGUE', 'MRISC' and 'STISuite',
@@ -48,6 +50,10 @@ ENV DEPS=/opt/quidbbids/dependencies
 # ---- 1. Clone QuIDBBIDS (the MATLAB dependencies come along as git submodules) ----
 RUN apt-get update && apt-get install -y --no-install-recommends git fonts-noto-color-emoji fonts-noto-core \
     && git clone --recurse-submodules --depth 1 https://github.com/Donders-Institute/quidbbids.git /opt/quidbbids
+
+# "licenses" command (see apptainer.def): print the license manifest from the cloned repo
+RUN printf '#!/bin/sh\ncat /opt/quidbbids/containers/LICENSE_MANIFEST.rst\n' > /usr/local/bin/licenses \
+    && chmod +x /usr/local/bin/licenses
 
 # SEPIA's external toolboxes from the build context (repo root); moved into place in section 2
 COPY containers/sepia/external/ /opt/sepia-external/

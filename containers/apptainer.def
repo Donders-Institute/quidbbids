@@ -59,6 +59,9 @@ From: mathworks/matlab-deep-learning:r2026a
 
     See https://quidbbids.readthedocs.io/en/latest/containers.html for all options and examples
 
+    For full license information run:
+       apptainer exec quidbbids.sif licenses
+
 %files from synthstrip
     /freesurfer /freesurfer
     /usr/local /usr/local
@@ -78,6 +81,10 @@ From: mathworks/matlab-deep-learning:r2026a
     # sudo -E leaks the host HOME, which doesn't exist here; MATLAB needs a writable HOME
     export HOME=/root
     deps=/opt/quidbbids/dependencies
+
+    # Create a "licenses" command (see %help): cat the license manifest from the cloned repo
+    printf '#!/bin/sh\ncat /opt/quidbbids/containers/LICENSE_MANIFEST.rst\n' > /usr/local/bin/licenses
+    chmod +x /usr/local/bin/licenses
 
     # ---- 1. Clone QuIDBBIDS (the MATLAB dependencies come along as git submodules) ----
     # MLM_LICENSE_FILE is passed in via APPTAINERENV_MLM_LICENSE_FILE at build time

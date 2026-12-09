@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Donders-Institute/quidbbids/main/+qb/private/config.schema.json",
+  "title": "QuIDBBIDS configuration file",
+  "description": "JSON Schema for QuIDBBIDS configuration files (the factory default config_default.json and study configs derived from it). The 'General' section is strictly defined and must be kept in sync with config_default.json. Every other top-level section must be a worker section: any key containing 'Worker' (matching the *Worker*.m naming convention of qb.workers classes and custom workers) is validated with the same generic recursive rule -- nested groups at any depth whose leaves are parameter objects with exactly a 'value' and a 'description' field (the same leaf convention as qb.GUI.ConfigEditor).",
+  "$comment": "Strict rules apply to 'General' only. Worker sections are intentionally generic so that built-in and future/custom *Worker* classes validate without schema changes: section = nested object, leaf = {value, description}.",
+  "type": "object",
+  "required": ["General"],
+  "properties": {
+    "General": {
+      "type": "object",
+      "description": "General workflow settings (strictly defined).",
+      "required": ["version", "tag", "useHPC", "HPC", "useParallel", "BIDS"],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "allOf": [
+            {"$ref": "#/$defs/parameter"},
+            {"properties": {"value": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$",
+              "description": "QuIDBBIDS version in semantic-versioning format (pre-release suffix allowed); must match the version in project.json"
+            }}}
+          ]
+        },
+        "tag": {
+          "allOf": [
+            {"$ref": "#/$defs/parameter"},
+            {"properties": {"value": {"type": "string"}}}
+          ]
+        },
+        "useHPC": {"$ref": "#/$defs/boolParameter"},
+        "HPC": {
+          "allOf": [
+            {"$ref": "#/$defs/parameter"},
+            {"properties": {"value": {
+              "type": "array",
+              "items": {"anyOf": [{"type": "string"}, {"type": "number"}]},
+              "description": "Resource requirements as qsubfeval() option/value pairs, e.g. [\"memreq\",10e9,\"timreq\",36e3,\"options\",\"--partition=gpu40g --gres=gpu:1\"]"
+            }}}
+          ]
+        },
+        "useParallel": {"$ref": "#/$defs/boolParameter"},
+        "BIDS": {
+          "type": "object",
+          "description": "BIDS entity selection filters for including/excluding raw BIDS data in the workflow.",
+          "required": ["include", "exclude"],
+          "additionalProperties": false,
+          "properties": {
+            "include": {"$ref": "#/$defs/bidsFilterParameter"},
+            "exclude": {"$ref": "#/$defs/bidsFilterParameter"}
+          }
+        }
+      }
+    }
+  },
+  "patternProperties": {
+    "Worker": {"$ref": "#/$defs/workerSection"}
+  },
+  "additionalProperties": false,
+
+  "$defs": {
+    "parameter": {
+      "type": "object",
+      "description": "A single configuration parameter: exactly a 'value' field (any JSON type) and a 'description' field (string; may be empty).",
+      "required": ["value", "description"],
+      "properties": {
+        "value": {},
+        "description": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "boolParameter": {
+      "allOf": [
+        {"$ref": "#/$defs/parameter"},
+        {"properties": {"value": {"type": "boolean"}}}
+      ]
+    },
+    "bidsFilterParameter": {
+      "allOf": [
+        {"$ref": "#/$defs/parameter"},
+        {"properties": {"value": {"$ref": "#/$defs/bidsFilter"}}}
+      ]
+    },
+    "bidsFilter": {
+      "type": "object",
+      "description": "A BIDS entity filter: keys are BIDS entities (subject, session, modality, suffix, ...), values are a string or number (regular expressions allowed) or an array of strings/numbers.",
+      "additionalProperties": {
+        "anyOf": [
+          {"type": "string"},
+          {"type": "number"},
+          {"type": "array", "items": {"anyOf": [{"type": "string"}, {"type": "number"}]}}
+        ]
+      }
+    },
+    "workerSection": {
+      "type": "object",
+      "description": "A worker configuration section (any top-level key containing 'Worker'). May contain nested groups at any depth; every leaf must be a parameter object.",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/workerEntry"}
+    },
+    "workerEntry": {
+      "description": "One entry inside a worker section: either a parameter (leaf) or a nested group of entries.",
+      "anyOf": [
+        {"$ref": "#/$defs/parameter"},
+        {"$ref": "#/$defs/workerSection"}
+      ]
+    }
+  }
+}

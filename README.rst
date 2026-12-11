@@ -28,10 +28,10 @@ necessary workflow from a library of modular "workers".
    * The full QuIDBBIDS **documentation** is hosted at `Read the Docs <https://quidbbids.readthedocs.io>`__
    * You are encouraged to **post issues or questions at** `GitHub <https://github.com/Donders-Institute/quidbbids/issues>`__
 
-Funding
--------
+Funding and acknowledgments
+---------------------------
 
-QuIDBBIDS is a work-in-progress (WIP) developed at the `Donders Institute <https://www.ru.nl/donders/>`__ of the `Radboud University <https://www.ru.nl>`__.
+QuIDBBIDS is developed at the `Donders Institute <https://www.ru.nl/donders/>`__ of the `Radboud University <https://www.ru.nl>`__.
 Funding is provided by an `NWO Open Technology Programme <https://www.nwo.nl/en/researchprogrammes/open-technology-programme>`__ grant and by `NeurotechEU <https://theneurotech.eu/>`__.
 
 |NWO-logo| |NeurotechEU-logo|
@@ -48,10 +48,10 @@ Funding is provided by an `NWO Open Technology Programme <https://www.nwo.nl/en/
 .. |Zenodo| image:: https://zenodo.org/badge/doi/10.5281/zenodo.18245651.svg
    :target: https://doi.org/10.5281/zenodo.18245651
 .. |NWO-logo| image:: https://raw.githubusercontent.com/Donders-Institute/quidbbids/dev/docs/_static/logo_NWO.svg
-   :height: 150px
+   :height: 85px
    :alt: NWO Open Technology Programme
    :target: https://www.nwo.nl/en/researchprogrammes/open-technology-programme
 .. |NeurotechEU-logo| image:: https://raw.githubusercontent.com/Donders-Institute/quidbbids/dev/docs/_static/logo_NeurotechEU.png
-   :height: 150px
+   :height: 73px
    :alt: NeurotechEU
    :target: https://theneurotech.eu/

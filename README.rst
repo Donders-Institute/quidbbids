@@ -34,10 +34,7 @@ Funding
 QuIDBBIDS is a work-in-progress (WIP) developed at the `Donders Institute <https://www.ru.nl/donders/>`__ of the `Radboud University <https://www.ru.nl>`__.
 Funding is provided by an `NWO Open Technology Programme <https://www.nwo.nl/en/researchprogrammes/open-technology-programme>`__ grant and by `NeurotechEU <https://theneurotech.eu/>`__.
 
-.. raw:: html
-
-   <a href="https://www.nwo.nl/en/researchprogrammes/open-technology-programme"><img name="NWO-logo" src="https://github.com/Donders-Institute/quidbbids/blob/main/docs/_static/logo_NWO.svg" height="150px" alt="NWO Open Technology Programme"></a>
-   <a href="https://theneurotech.eu/"><img name="NeurotechEU-logo" src="https://github.com/Donders-Institute/quidbbids/blob/main/docs/_static/logo_NeurotechEU.webp" height="150px" alt="NeurotechEU"></a>
+|NWO-logo| |NeurotechEU-logo|
 
 .. |Tests| image:: https://github.com/Donders-Institute/quidbbids/actions/workflows/tests.yml/badge.svg
    :target: https://github.com/Donders-Institute/quidbbids/actions
@@ -50,3 +47,11 @@ Funding is provided by an `NWO Open Technology Programme <https://www.nwo.nl/en/
    :alt: Documentation status
 .. |Zenodo| image:: https://zenodo.org/badge/doi/10.5281/zenodo.18245651.svg
    :target: https://doi.org/10.5281/zenodo.18245651
+.. |NWO-logo| image:: https://raw.githubusercontent.com/Donders-Institute/quidbbids/dev/docs/_static/logo_NWO.svg
+   :height: 150px
+   :alt: NWO Open Technology Programme
+   :target: https://www.nwo.nl/en/researchprogrammes/open-technology-programme
+.. |NeurotechEU-logo| image:: https://raw.githubusercontent.com/Donders-Institute/quidbbids/dev/docs/_static/logo_NeurotechEU.png
+   :height: 150px
+   :alt: NeurotechEU
+   :target: https://theneurotech.eu/

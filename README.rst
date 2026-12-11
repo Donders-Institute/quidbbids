@@ -22,13 +22,22 @@ We focus on relaxometry metrics derivable from (multi-echo) gradient-echo and RF
 QuIDBBIDS uses a novel declarative framework in which users specify desired (biomarker) outputs, and the software dynamically builds and executes the 
 necessary workflow from a library of modular "workers".
 
-QuIDBBIDS is a work-in-progress (WIP) that is being developed at the `Donders Institute <https://www.ru.nl/donders/>`__ of the `Radboud University <https://www.ru.nl>`__.
-
 .. note::
 
    * All **source code** is hosted at `GitHub <https://github.com/Donders-Institute/quidbbids>`__ and **freely available** under the GPL-3.0-or-later `license <https://spdx.org/licenses/GPL-3.0-or-later.html>`__.
    * The full QuIDBBIDS **documentation** is hosted at `Read the Docs <https://quidbbids.readthedocs.io>`__
    * You are encouraged to **post issues or questions at** `GitHub <https://github.com/Donders-Institute/quidbbids/issues>`__
+
+Funding
+-------
+
+QuIDBBIDS is a work-in-progress (WIP) developed at the `Donders Institute <https://www.ru.nl/donders/>`__ of the `Radboud University <https://www.ru.nl>`__.
+Funding is provided by an `NWO Open Technology Programme <https://www.nwo.nl/en/researchprogrammes/open-technology-programme>`__ grant and by `NeurotechEU <https://theneurotech.eu/>`__.
+
+.. raw:: html
+
+   <a href="https://www.nwo.nl/en/researchprogrammes/open-technology-programme"><img name="NWO-logo" src="https://github.com/Donders-Institute/quidbbids/blob/main/docs/_static/logo_NWO.svg" height="150px" alt="NWO Open Technology Programme"></a>
+   <a href="https://theneurotech.eu/"><img name="NeurotechEU-logo" src="https://github.com/Donders-Institute/quidbbids/blob/main/docs/_static/logo_NeurotechEU.webp" height="150px" alt="NeurotechEU"></a>
 
 .. |Tests| image:: https://github.com/Donders-Institute/quidbbids/actions/workflows/tests.yml/badge.svg
    :target: https://github.com/Donders-Institute/quidbbids/actions

@@ -82,10 +82,9 @@ methods
 
         % Update the workflow manager and enable the GUI buttons
         if isempty(obj.coord.manager)
-            obj.coord.get_manager()                 % Initializing a new manager will draw a new workflow in the GUI
-        else
-            obj.coord.manager.draw_workflow(true);  % Redraw the workflow in the GUI
+            obj.coord.get_manager()                % A new manager may load a saved team from the workflowfile
         end
+        obj.coord.manager.update_team(true);       % (Re)build the team for the current deliverables and redraw the workflow in the GUI
         set(findobj(obj.Fig, Type='uibutton', Enable='off'), Enable='on')
         obj.update_info()
     end

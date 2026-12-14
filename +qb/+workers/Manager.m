@@ -50,14 +50,9 @@ methods
         obj.load_properties()
 
         % Create the team and workflow
-        if isempty(fieldnames(obj.team))
-            obj.create_team()
+        if isempty(fieldnames(obj.team)) || ~all(isfield(obj.team, obj.coord.deliverables))
+            obj.update_team(true)
         else
-            % Check if our team is up-to-date (after loading the workflowfile)
-            if ~all(isfield(obj.team, obj.coord.deliverables))
-                disp("🔄 Manager updates the team")
-                obj.create_team()
-            end
             obj.draw_workflow(true);
         end
     end
@@ -157,6 +152,30 @@ methods
             end
         end
 
+    end
+
+    function update_team(obj, newaxes)
+        %UPDATE_TEAM Rebuilds the team of workers for the current deliverables and redraws the workflow graph
+        %
+        % UPDATE_TEAM() calls CREATE_TEAM to reassemble obj.team from obj.coord.deliverables (discarding any stale
+        % workers) and then redraws the workflow graph. Use this whenever the deliverables have changed.
+        % NB: rebuilding resets the preferred worker selections.
+        %
+        % Inputs:
+        %   NEWAXES - A boolean indicating whether to redraw the workflow graph on a new axes. Default = false
+
+        arguments
+            obj
+            newaxes logical = false
+        end
+
+        % Announce the rebuild when a previously assembled (or loaded) team is being replaced
+        if ~isempty(fieldnames(obj.team))
+            disp("🔄 Manager updates the team")
+        end
+
+        obj.create_team()
+        obj.draw_workflow(newaxes)
     end
 
     function members = team_members(obj)
@@ -305,8 +324,7 @@ methods
 
         % Check if our team is up-to-date
         if ~all(isfield(obj.team, obj.coord.deliverables))
-            disp("🔄 Manager updates the team")
-            obj.create_team()
+            obj.update_team()
         end
 
         % Clear old worker error/warning logs
@@ -609,8 +627,8 @@ methods (Access = private)
                 case 'No'
                     obj.coord.deliverables(obj.coord.deliverables == nodeName) = [];
             end
-            % Redraw the workflow graph to reflect the new deliverable list
-            obj.draw_workflow();
+            % Rebuild the team for the new deliverable list and redraw the workflow graph
+            obj.update_team();
         elseif contains(nodeName, "Worker")         % Add/remove the Worker node from the force-list
             switch questdlg("Do you want to force recomputing the output of: " + nodeName, 'Set/unset force')
                 case 'Yes'
